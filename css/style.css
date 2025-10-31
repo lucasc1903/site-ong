@@ -1,0 +1,110 @@
+/*
+  Aqui você pode adicionar ou sobrescrever estilos do Bootstrap.
+*/
+
+body {
+    /* Um fundo suave para diferenciar do branco padrão */
+    background-color: #f8f9fa;
+}
+
+.display-5 {
+    /* Deixando o título principal com uma cor diferente */
+    color: #343a40;
+}
+
+footer {
+    /* Adicionando uma borda sutil no topo do rodapé */
+    border-top: 1px solid #dee2e6;
+}
+/* Adicione esta regra ao seu arquivo css/style.css */
+.navbar-nav .nav-link.active {
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Container principal do carrossel */
+.carrossel-container {
+    max-width: 900px;
+    position: relative;
+    margin: auto;
+    /* Opcional: define uma cor de fundo caso as imagens demorem a carregar */
+    background-color: #f1f1f1;
+}
+
+/* Esconde todos os itens por padrão, controlando a opacidade e posição */
+.carrossel-item {
+    position: absolute; /* Coloca todos os slides no mesmo lugar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0; /* Começam invisíveis */
+    transition: opacity 1s ease-in-out; /* Animação suave da opacidade */
+    visibility: hidden; /* Melhora a performance escondendo de verdade */
+}
+
+/* O slide que estiver ativo ficará visível */
+.carrossel-item.ativo {
+    opacity: 1;
+    position: relative; /* Faz com que o slide ativo defina a altura do container */
+    visibility: visible;
+}
+
+/* Estilo para as imagens */
+.carrossel-item img {
+    display: block;
+    width: 100%;
+}
+
+/* Botões de Próximo e Anterior (sem alterações) */
+.anterior, .proximo {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 2; /* Garante que fiquem sobre a imagem */
+}
+
+.proximo {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.anterior:hover, .proximo:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Indicadores (bolinhas) */
+.indicadores-container {
+    text-align: center;
+    padding: 10px 0;
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    z-index: 2;
+}
+
+.indicador {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 4px;
+    background-color: #ffffff;
+    opacity: 0.5;
+    border-radius: 50%;
+    display: inline-block;
+    transition: opacity 0.6s ease;
+}
+
+.indicador.ativo, .indicador:hover {
+    opacity: 1;
+}
